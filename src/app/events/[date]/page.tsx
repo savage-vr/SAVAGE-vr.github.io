@@ -31,6 +31,11 @@ const findEvent = (date: string) => {
     : { event: sorted[index], prev: sorted[index - 1], next: sorted[index + 1] }
 }
 
+// Events that have a page of their own besides this one
+const SPECIAL_PAGES: Record<string, string> = {
+  '2026-12-10': '/2nd-anniversary/',
+}
+
 const formatDate = (date: string) => format(parseISO(date), 'yyyy.MM.dd (EEE)')
 
 export async function generateMetadata({
@@ -123,6 +128,14 @@ export default async function EventPage({
         )}
         <div className="event-info">
           <EventCast cast={event.cast} headingLevel={2} />
+          {SPECIAL_PAGES[event.eventDate] && (
+            <Link
+              className="event-announcement mono-label"
+              href={SPECIAL_PAGES[event.eventDate]}
+            >
+              Special Page →
+            </Link>
+          )}
           {event.tweets && (
             <a
               className="event-announcement mono-label"

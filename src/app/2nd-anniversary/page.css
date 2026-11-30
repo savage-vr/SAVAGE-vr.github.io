@@ -1,0 +1,125 @@
+.aniv-header {
+  margin-top: 4rem;
+}
+
+.aniv-date {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 7vw, 3.5rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.aniv-teaser {
+  margin-top: 3rem;
+}
+
+.aniv-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: #000;
+}
+
+.aniv-message {
+  margin-top: 4rem;
+  max-width: 40rem;
+
+  & p {
+    margin-top: 1rem;
+    color: var(--muted);
+    /* Break Japanese at phrase boundaries where the browser can */
+    word-break: auto-phrase;
+    text-wrap: pretty;
+  }
+}
+
+.aniv-section-title {
+  margin-top: 5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.aniv-lineup {
+  margin-top: 5rem;
+  max-width: 640px;
+
+  /* EventCast starts with a large top margin meant for the top page */
+  & .next-event-cast-title {
+    margin-top: 0;
+  }
+}
+
+.aniv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-top: 2rem;
+}
+
+.aniv-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.35em;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
+.aniv-timeline {
+  list-style: none;
+
+  & a {
+    display: grid;
+    grid-template-columns: 2.5rem 7rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: opacity 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+  }
+
+  & li[aria-current='true'] .aniv-timeline-name {
+    font-family: var(--font-ibm-plex-serif);
+    font-size: 1.25rem;
+  }
+
+  & time,
+  & .aniv-timeline-no {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.aniv-timeline-name {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  .aniv-header {
+    margin-top: 2.5rem;
+  }
+
+  .aniv-timeline a {
+    grid-template-columns: 2rem minmax(0, 1fr);
+
+    & .aniv-timeline-name {
+      grid-column: 2;
+    }
+  }
+}
