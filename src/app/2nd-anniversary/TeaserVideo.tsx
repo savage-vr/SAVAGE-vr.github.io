@@ -38,6 +38,10 @@ export const TeaserVideo = () => {
       preload="metadata"
       aria-label="SAVAGE 2周年 感謝ティザー映像(音声なし)"
       controls
+      // Hide the download button and the right-click "Save video as…".
+      // This only deters casual saving: the file is still public at its URL
+      controlsList="nodownload"
+      onContextMenu={event => event.preventDefault()}
       muted
       loop
       playsInline
