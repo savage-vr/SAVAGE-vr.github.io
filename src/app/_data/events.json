@@ -1160,7 +1160,9 @@
           ]
         }
       ],
-      "eventDate": "2026-12-10"
+      "eventDate": "2026-12-10",
+      "flyer": "/events/2026-12-10.jpg",
+      "tweets": "https://x.com/vrcsavageinfo/status/2127673138305716413"
     }
   ]
 }
