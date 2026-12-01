@@ -86,3 +86,7 @@
     text-decoration-color: currentColor;
   }
 }
+
+.next-event-more + .next-event-more {
+  margin-left: 1.5rem;
+}
