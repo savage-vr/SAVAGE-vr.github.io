@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { EventCast } from '#/app/_components/EventCast'
 import { Grid } from '#/app/_components/Grid'
-import { eventPath, events } from '#/app/_data/events.schema'
+import { eventPath, events, specialPagePath } from '#/app/_data/events.schema'
 
 import type { Metadata } from 'next'
 
@@ -29,11 +29,6 @@ const findEvent = (date: string) => {
   return index === -1
     ? null
     : { event: sorted[index], prev: sorted[index - 1], next: sorted[index + 1] }
-}
-
-// Events that have a page of their own besides this one
-const SPECIAL_PAGES: Record<string, string> = {
-  '2026-12-10': '/2nd-anniversary/',
 }
 
 const formatDate = (date: string) => format(parseISO(date), 'yyyy.MM.dd (EEE)')
@@ -96,6 +91,7 @@ export default async function EventPage({
   if (!found) notFound()
   const { event, prev, next } = found
   const webp = event.flyer?.replace(/\.(jpe?g|png)$/i, '.webp')
+  const specialPage = specialPagePath(event)
 
   return (
     <main id="main-content" className="event-page">
@@ -128,11 +124,8 @@ export default async function EventPage({
         )}
         <div className="event-info">
           <EventCast cast={event.cast} headingLevel={2} />
-          {SPECIAL_PAGES[event.eventDate] && (
-            <Link
-              className="event-announcement mono-label"
-              href={SPECIAL_PAGES[event.eventDate]}
-            >
+          {specialPage && (
+            <Link className="event-announcement mono-label" href={specialPage}>
               Special Page →
             </Link>
           )}

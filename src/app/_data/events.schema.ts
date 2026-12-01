@@ -40,3 +40,11 @@ export const events = validateEventsData(json)
 // Detail page URL; one event per day, so the date is the slug
 export const eventPath = (event: Pick<Event, 'eventDate'>) =>
   `/events/${event.eventDate}/`
+
+// Events that have a page of their own besides the detail page
+const SPECIAL_PAGES: Record<string, string> = {
+  '2026-12-10': '/2nd-anniversary/',
+}
+
+export const specialPagePath = (event: Pick<Event, 'eventDate'>) =>
+  SPECIAL_PAGES[event.eventDate]

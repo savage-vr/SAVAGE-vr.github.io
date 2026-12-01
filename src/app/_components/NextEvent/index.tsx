@@ -4,7 +4,11 @@ import { differenceInCalendarDays, format, parseISO } from 'date-fns'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 
-import { eventPath, type EventsData } from '#/app/_data/events.schema'
+import {
+  eventPath,
+  specialPagePath,
+  type EventsData,
+} from '#/app/_data/events.schema'
 import { findNextEvent, tokyoDateString } from '#/app/_utils/findNextEvent'
 
 import { EventCast } from '../EventCast'
@@ -55,6 +59,8 @@ export const NextEvent: React.FC<NextEventProps> = ({ events }) => {
     )
   }
 
+  const specialPage = specialPagePath(nextEvent)
+
   return (
     <div className="next-event">
       <div className="next-event-meta mono-label">
@@ -72,6 +78,11 @@ export const NextEvent: React.FC<NextEventProps> = ({ events }) => {
       <Link className="next-event-more mono-label" href={eventPath(nextEvent)}>
         Flyer &amp; Details →
       </Link>
+      {specialPage && (
+        <Link className="next-event-more mono-label" href={specialPage}>
+          Special Page →
+        </Link>
+      )}
     </div>
   )
 }
